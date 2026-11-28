@@ -67,7 +67,7 @@ window.CV = {
       start: "", // e.g. { en: "From February 2027", ro: "Din februarie 2027" }
       hours: "", // e.g. { en: "20 hours a week during term", ro: "20 de ore pe săptămână în timpul semestrului" }
       mode: { en: "On-site in Chișinău, hybrid or remote", ro: "La birou în Chișinău, hibrid sau de la distanță" },
-      shifts: { en: "Day shifts and weekends", ro: "Ture de zi și în weekend" },
+      shifts: { en: "Day, night and weekend shifts, happy to take nights", ro: "Ture de zi, de noapte și în weekend, iau cu plăcere ture de noapte" },
     },
     // Lines that rotate under your name in the hero (desktop and phone).
     rotating: [
