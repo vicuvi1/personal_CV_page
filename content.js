@@ -34,7 +34,7 @@ window.CV = {
   person: {
     name: "Victor Barbuta",
     initials: "VB",
-    photo: "assets/img/victor-portrait.jpg", // square studio portrait (same as on venylabs.com)
+    photo: "assets/img/victor-barbuta.jpg", // square studio portrait (same as on venylabs.com), also used by the articles and Google
     location: { en: "Chișinău, Moldova", ro: "Chișinău, Moldova" },
     email: "victor.barbuta@outlook.com",
     // The repo is public: anything written here is visible to everyone, even when hidden on the page.
@@ -49,7 +49,7 @@ window.CV = {
       what: { en: "software development studio", ro: "studio de dezvoltare software" },
       url: "https://venylabs.com",
       logo: "assets/img/veny-mark.svg",
-      since: "", // e.g. "2026": the PDF CV then shows "2026 – present"
+      since: "2026", // the PDF CV shows "2026 – present"
       // Used on the PDF CV, /cv and resume.txt (Experience section)
       cv: {
         en: "Software development studio building MVPs and products for startups in the US and Europe, with an international team of senior developers. I run client relationships and delivery, from the first call to launch.",

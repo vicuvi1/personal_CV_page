@@ -26,7 +26,7 @@ Rules of thumb:
 | Edit the Veny Labs section | `venyLabs` (text, link, button label) |
 | Edit the incident report | `incident` (add ATT&CK IDs only after checking the competition rules) |
 | Remove the triage demo | add `hidden: true` to `triage` |
-| Change your photo | replace `assets/img/victor-barbuta.jpg` (portrait, ~3:4) |
+| Change your photo | replace `assets/img/victor-barbuta.jpg` (square, 800×800: badge, articles and Google) |
 | Show your phone number | `showPhone: true` |
 | Rename a section | edit `window.UI.sections` at the bottom of `content.js` |
 | Make a project main or move it behind "See all projects" | add or remove `featured: true` |
