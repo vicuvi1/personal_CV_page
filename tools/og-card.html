@@ -1,0 +1,41 @@
+<!-- Source of assets/img/og.png (the link preview card). After editing, render it with:
+     chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 --screenshot=assets/img/og.png tools/og-card.html
+     then bump ?v= on og:image and twitter:image in index.html so LinkedIn/Telegram refetch it. -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=JetBrains+Mono:wght@400;500&display=block">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#05070b}
+  .card{position:relative;width:1200px;height:630px;box-sizing:border-box;padding:0 80px;
+    background:
+      radial-gradient(700px 420px at 1080px 40px, rgba(37,70,160,.35), transparent 70%),
+      radial-gradient(500px 300px at 0 630px, rgba(20,90,80,.18), transparent 70%),
+      #04060a;
+    color:#e8edf5;font-family:Inter,"Segoe UI",sans-serif}
+  .card::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(900px 500px at 900px 120px,#000 0%,transparent 75%)}
+  .bar{position:absolute;left:0;top:0;width:100%;height:8px;background:linear-gradient(90deg,#5ce1e6,#5b8cff)}
+  .content{position:relative;padding-top:162px}
+  .prompt{font:400 23px/1 "JetBrains Mono",monospace;color:#9aa6b6}
+  .prompt b{font-weight:400;color:#4ade80}
+  h1{margin:22px 0 0;font-weight:800;font-size:94px;line-height:1.05;letter-spacing:-.035em;
+    background:linear-gradient(180deg,#ffffff 0%,#c9cfdb 100%);-webkit-background-clip:text;color:transparent}
+  .sub{margin-top:30px;font:600 33px/1.2 Inter,sans-serif;color:#f3f6fb}
+  .sub span{font:400 27px "JetBrains Mono",monospace;color:#5ce1e6}
+  .chips{display:flex;gap:14px;margin-top:30px}
+  .chip{padding:14px 18px;border:1px solid #262d38;border-radius:6px;background:#0d1117;font:400 20px/1 "JetBrains Mono",monospace;color:#d6dce6}
+  .chip.hot{border-color:#1f5f5f;background:#0a1f22;color:#5ce1e6}
+  .url{position:absolute;right:80px;bottom:72px;font:400 22px "JetBrains Mono",monospace;color:#8f9aab}
+</style></head>
+<body><div class="card">
+  <div class="bar"></div>
+  <div class="content">
+    <div class="prompt"><b>guest@vb</b>:~$ whoami</div>
+    <h1>Victor Barbuta</h1>
+    <div class="sub">Founder, Veny Labs <span>· Information Security</span></div>
+    <div class="chips"><div class="chip hot">Top 3% TryHackMe</div><div class="chip">Security tools</div><div class="chip">Software development</div></div>
+  </div>
+  <div class="url">victor-barbuta.vercel.app</div>
+</div></body></html>
