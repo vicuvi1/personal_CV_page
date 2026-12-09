@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests">
-  <title>Six Windows events that give attackers away | Victor Bărbuță</title>
+  <title>Six Windows events that give attackers away | Victor Barbuta</title>
   <meta name="description" content="Brute force that succeeds, Kerberoasting, backdoor admins, DCSync, PsExec and cleared logs: the Windows event IDs that reveal them, how to correlate them, and the false positives to watch for.">
-  <meta name="author" content="Victor Bărbuță">
+  <meta name="author" content="Victor Barbuta">
   <link rel="canonical" href="https://victor-barbuta.vercel.app/articles/windows-events-attackers">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Six Windows events that give attackers away">
@@ -23,7 +23,7 @@
 </head>
 <body>
   <header class="art-nav">
-    <a class="brand" href="../"><span class="brand-mark">VB</span><span>Victor Bărbuță</span></a>
+    <a class="brand" href="../"><span class="brand-mark">VB</span><span>Victor Barbuta</span></a>
     <nav><a href="../#writing">All writing</a><a href="../#built" class="hide-sm">Projects</a><a href="https://vicuvi1.github.io/wintrace/" target="_blank" rel="noopener" class="hide-sm">WinTrace demo ↗</a><button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button></nav>
   </header>
 
@@ -31,7 +31,7 @@
     <p class="art-kicker">Blue team · 7 min read · November 2026</p>
     <h1>Six Windows events that give attackers away</h1>
     <p class="art-lede">Attackers can hide a lot, but on Windows almost every step leaves an event behind. Here are the six patterns I built into <a href="https://vicuvi1.github.io/wintrace/">WinTrace</a> first: what each event means, why one event alone isn't enough, and what usually causes false alarms.</p>
-    <div class="art-meta"><img src="../assets/img/victor.jpg" alt="" width="36" height="36"><span><strong>Victor Bărbuță</strong></span><span>Information Security student, UTM</span></div>
+    <div class="art-meta"><img src="../assets/img/victor.jpg" alt="" width="36" height="36"><span><strong>Victor Barbuta</strong></span><span>Information Security student, UTM</span></div>
 
     <div class="callout"><p><strong>The big idea:</strong> single events are noise; <strong>sequences</strong> are attacks. A failed logon happens a thousand times a day. Forty failed logons from one internet address, then a success from that same address, is an incident.</p></div>
 
@@ -99,6 +99,6 @@
       <a href="quishing-detection.html">Catching QR-code phishing without uploading the email →</a>
     </section>
   </main>
-  <footer class="art-foot">© Victor Bărbuță · <a href="../">victor-barbuta.vercel.app</a></footer>
+  <footer class="art-foot">© Victor Barbuta · <a href="../">victor-barbuta.vercel.app</a></footer>
 </body>
 </html>

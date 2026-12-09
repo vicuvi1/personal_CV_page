@@ -1,4 +1,4 @@
-# Victor Bărbuță — personal CV page
+# Victor Barbuta — personal CV page
 
 Live: https://victor-barbuta.vercel.app
 Backup: https://vicuvi1.github.io/personal_CV_page/ (GitHub Pages, "deploy from branch" mode: GitHub republishes it on every push, no workflow to maintain)

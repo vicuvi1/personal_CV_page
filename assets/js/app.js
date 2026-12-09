@@ -175,6 +175,12 @@
       $$(".c", nameEl).forEach((c) => c.style.setProperty("--i", c.dataset.i));
       nameEl.dataset.name = P.name;
     }
+    const C = P.company, co = $("#hero-company");
+    if (co) co.hidden = !C || C.hidden; // co is missing if a cached old index.html loads the new script
+    if (co && C && !C.hidden) {
+      co.href = C.url;
+      co.innerHTML = `${C.logo ? `<img class="hc-logo" src="${esc(C.logo)}" alt="" width="43" height="18">` : ""}<span class="hc-role">${T(C.role)}</span><span class="hc-sep" aria-hidden="true">·</span><strong>${esc(C.name)}</strong><span class="hc-what">${T(C.what)}</span><span class="hc-arrow" aria-hidden="true">↗</span>`;
+    }
     $("#hero-headline").textContent = t(P.headline);
     $("#hero-goal").textContent = t(P.goal);
     $("#hero-stats").innerHTML = shown(P.stats).map((s) => `<li><strong>${T(s.value)}</strong><span>${T(s.label)}</span></li>`).join("");
@@ -348,9 +354,10 @@
       <div class="badge-top"><span>${L ? "Acces · Blue Team" : "Access · Blue Team"}</span><span class="chip" aria-hidden="true"></span></div>
       <span class="verified">${L ? "CAUT STAGIU" : "OPEN TO INTERNSHIP"}</span>
       <div class="badge-body">
-        <div class="badge-photo"><img src="${esc(P.photo)}" alt="${esc(P.name)}" width="380" height="512"></div>
+        <div class="badge-photo"><img src="${esc(P.photo)}" alt="${esc(P.name)}" width="800" height="800"></div>
         <div class="badge-fields">
-          <div><div class="field-k">${L ? "Nume" : "Name"}</div><div class="field-v">${esc(P.name)}</div></div>
+          <div class="wide"><div class="field-k">${L ? "Nume" : "Name"}</div><div class="field-v field-name">${esc(P.name)}</div></div>
+          ${P.company && !P.company.hidden ? `<div><div class="field-k">${L ? "Companie" : "Company"}</div><div class="field-v">${esc(P.company.name)} · ${T(P.company.role)}</div></div>` : ""}
           <div class="hide-phone"><div class="field-k">${L ? "Rol" : "Role"}</div><div class="field-v">${T(P.role)}</div></div>
           <div><div class="field-k">${L ? "Direcție" : "Focus"}</div><div class="field-v">${T(P.focus)}</div></div>
           <div><div class="field-k">Status</div><div class="field-v ok"><span class="pulse"></span>${P.available ? (L ? "Disponibil" : "Available") : (L ? "Ocupat" : "Busy")}</div></div>
@@ -397,7 +404,7 @@
         el.classList.add("in");
         io.unobserve(el);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px 15% 0px" }); // start just before a block scrolls in, so nothing looks empty while scrolling
     $$(".reveal").forEach((el) => io.observe(el));
   }
   // printing from the browser must never catch a card mid-animation
@@ -530,7 +537,7 @@
   <span class="g">clear</span>, <span class="g">exit</span>`),
     proof: () => shown(CV.proof).forEach((r) => line(`<span class="c">${plain(r.label)}</span>\n  ${plain(r.fact)}${r.link && !r.link.url.startsWith("#") ? `\n  <a href="${esc(r.link.url)}" target="_blank" rel="noopener">${esc(r.link.url)}</a>` : ""}`)),
     triage: () => { if (!CV.triage || CV.triage.hidden) return line("triage: not available right now"); goTo("triage"); },
-    whoami: () => line(`<span class="c">${esc(P.name)}</span>\n${plain(P.goal)}\n${plain(P.location)}\n<span class="g">●</span> ${plain(P.availability)}`),
+    whoami: () => line(`<span class="c">${esc(P.name)}</span>\n${P.company && !P.company.hidden ? `${plain(P.company.role)} · ${esc(P.company.name)} (${esc(P.company.url.replace(/^https?:\/\//, ""))})\n` : ""}${plain(P.goal)}\n${plain(P.location)}\n<span class="g">●</span> ${plain(P.availability)}`),
     about: () => CV.about.paragraphs.forEach((p) => line(plain(p) + "\n")),
     skills: () => shown(CV.skills).forEach((s) => line(`<span class="c">${plain(s.skill)}</span> <span class="m">(${plain(UI.levels[s.level])})</span>\n  ${plain(s.tools)}`)),
     projects: () => shown(CV.projects).forEach((p) => line(`<span class="c">${plain(p.title)}</span> <span class="m">(${plain(p.period)}${p.status ? " · " + plain(UI.status[p.status]) : ""})</span>\n  ${plain(p.summary)}${p.links?.[0] ? `\n  <a href="${esc(p.links[0].url)}" target="_blank" rel="noopener">${esc(p.links[0].url)}</a>` : ""}\n`)),

@@ -29,6 +29,9 @@ const certs = shown(CV.certifications);
 const edu = shown(CV.education);
 const langs = shown(CV.languages).map((l) => `${t(l.name)}: ${t(l.level)}`).join(" · ");
 const wins = shown(CV.achievements).filter((a) => t(a.title) !== "HackTrone");
+const C = P.company && !P.company.hidden ? P.company : null;
+const companyLine = C ? `${t(C.role)}, ${C.name}` : "";
+const companyWhen = C && C.since ? `${C.since} – present` : "";
 const projectText = (p) => {
   const url = p.links?.[0]?.url;
   return { title: t(p.title), kind: t(p.kind), summary: t(p.summaryPrint || p.summary), url };
@@ -51,36 +54,38 @@ const html = `<!doctype html>
   <header>
     <h1>${esc(P.name)}</h1>
     <p class="goal">${esc(t(P.goalPrint || P.goal))}</p>
-    <p class="contact"><a href="mailto:${esc(P.email)}">${esc(P.email)}</a> · ${esc(t(P.location))}<br>${links.map((l) => `<a href="${esc(l.url)}">${esc(bare(l.url))}</a>`).join(" · ")}</p>
+    ${C ? `<p class="goal co">${esc(companyLine)} · <a href="${esc(C.url)}">${esc(bare(C.url))}</a></p>` : ""}
+    <p class="contact"><a href="mailto:${esc(P.email)}">${esc(P.email)}</a> · ${esc(t(P.location))} · ${links.map((l) => `<a href="${esc(l.url)}">${esc(bare(l.url))}</a>`).join(" · ")}</p>
+    <p class="contact">${esc(work.join(" · "))}</p>
   </header>
 
-  <h2>Availability</h2>
-  <p>${esc(work.join(" · "))}</p>
+  ${C ? `<h2>Experience</h2>
+  <div class="item"><div class="row"><h3>${esc(companyLine)}</h3><span class="meta">${esc([companyWhen, bare(C.url)].filter(Boolean).join(" · "))}</span></div>
+  <p>${esc(t(C.cv))}</p></div>` : ""}
 
   <h2>Highlights</h2>
   <ul>${proof.map((r) => `<li><strong>${esc(t(r.label))}:</strong> ${esc(t(r.fact))}</li>`).join("")}</ul>
 
   <h2>Security work</h2>
-  <h3>${esc(t(R.title))}</h3>
-  <p>${incident.map(esc).join(" ")}</p>
+  <div class="item"><div class="row"><h3>${esc(t(R.title))}</h3></div>
+  <p>${incident.map(esc).join(" ")}</p></div>
 
   <h2>Skills</h2>
-  <ul>${skills.map((s) => `<li><strong>${esc(t(s.skill))}</strong> (${esc(t(UI.levels[s.level]).toLowerCase())}): ${esc(t(s.tools))}</li>`).join("")}${next.map((s) => `<li><strong>Learning next:</strong> ${esc(t(s.skill))}</li>`).join("")}</ul>
+  <ul>${skills.map((s) => `<li><strong>${esc(t(s.skill))}</strong> <span class="muted">(${esc(t(UI.levels[s.level]).toLowerCase())})</span>: ${esc(t(s.tools))}</li>`).join("")}${next.map((s) => `<li><strong>Learning next:</strong> ${esc(t(s.skill))}</li>`).join("")}</ul>
 
   <h2>Certificates and training</h2>
-  <ul>${certs.map((c) => `<li><strong>${esc(t(c.name))}</strong>, ${esc(t(c.date))}: ${esc(t(c.detail))}</li>`).join("")}</ul>
+  <ul>${certs.map((c) => `<li><strong>${esc(t(c.name))}</strong> <span class="muted">${esc(t(c.date))}</span> · ${esc(t(c.detail))}</li>`).join("")}</ul>
 
   <h2>Projects</h2>
-  <ul>${projects.map(projectText).map((p) => `<li><strong>${esc(p.title)}</strong>: ${esc(p.summary)}${p.url ? ` <a href="${esc(p.url)}">${esc(bare(p.url))}</a>` : ""}</li>`).join("")}</ul>
+  <ul class="projects">${projects.map(projectText).map((p) => `<li><strong>${esc(p.title)}</strong>: ${esc(p.summary)}${p.url ? ` <a class="link-muted" href="${esc(p.url)}">${esc(bare(p.url))}</a>` : ""}</li>`).join("")}</ul>
 
   <h2>Education</h2>
-  <ul>${edu.map((e) => `<li><strong>${esc(t(e.school))}</strong>, ${esc(t(e.periodPrint || e.period))}: ${esc(t(e.degreePrint || e.degree))}</li>`).join("")}</ul>
+  ${edu.map((e) => `<div class="row edu"><span><strong>${esc(t(e.school))}</strong> · ${esc(t(e.degreePrint || e.degree))}</span><span class="meta">${esc(t(e.periodPrint || e.period))}</span></div>`).join("")}
 
-  <h2>Languages</h2>
-  <p>${esc(langs)}</p>
-
-  <h2>Outside security</h2>
-  <p>${wins.map((a) => `${esc(t(a.title))} (${esc(t(a.date))})`).join(" · ")}</p>
+  <div class="duo">
+    <div><h2>Languages</h2><p>${esc(langs)}</p></div>
+    <div><h2>Outside security</h2><p>${wins.map((a) => `${esc(t(a.title))} (${esc(t(a.date))})`).join(" · ")}</p></div>
+  </div>
 
   <p class="screen-only"><a href="resume.txt">Plain text version</a> · <a href="./">Full page</a></p>
 </main>
@@ -95,8 +100,10 @@ const txt = [
   P.name,
   t(P.goalPrint || P.goal),
   `${P.email} · ${t(P.location)}`,
+  ...(C ? [`${companyLine} · ${C.url}`] : []),
   ...links.map((l) => l.url),
   head("Availability") + work.join("\n"),
+  ...(C ? [head("Experience") + `${companyLine}${companyWhen ? ` (${companyWhen})` : ""}\n${t(C.cv)}`] : []),
   head("Highlights") + proof.map((r) => `- ${t(r.label)}: ${t(r.fact)}`).join("\n"),
   head("Security work") + `${t(R.title)}\n${incident.join("\n")}`,
   head("Skills") + skills.map((s) => `- ${t(s.skill)} (${t(UI.levels[s.level]).toLowerCase()}): ${t(s.tools)}`).concat(next.map((s) => `- Learning next: ${t(s.skill)}`)).join("\n"),

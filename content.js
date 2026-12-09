@@ -32,9 +32,9 @@ const study = (() => {
 window.CV = {
   /* ---------- Basic info ---------- */
   person: {
-    name: "Victor Bărbuță",
+    name: "Victor Barbuta",
     initials: "VB",
-    photo: "assets/img/victor.jpg",
+    photo: "assets/img/victor-portrait.jpg", // square studio portrait (same as on venylabs.com)
     location: { en: "Chișinău, Moldova", ro: "Chișinău, Moldova" },
     email: "victor.barbuta@outlook.com",
     // The repo is public: anything written here is visible to everyone, even when hidden on the page.
@@ -42,6 +42,20 @@ window.CV = {
     showPhone: false,
     telegram: "vicuvi27", // without @; adds a "Message me on Telegram" button
     booking: "", // e.g. "https://cal.com/your-name/15min"; adds a "Book a 15-min call" button (hidden while empty)
+    // Your company: shown under your name in the hero and on the ID badge. Add hidden: true to take it off the page.
+    company: {
+      name: "Veny Labs",
+      role: { en: "Founder & CEO", ro: "Fondator & CEO" },
+      what: { en: "software development studio", ro: "studio de dezvoltare software" },
+      url: "https://venylabs.com",
+      logo: "assets/img/veny-mark.svg",
+      since: "", // e.g. "2026": the PDF CV then shows "2026 – present"
+      // Used on the PDF CV, /cv and resume.txt (Experience section)
+      cv: {
+        en: "Software development studio building MVPs and products for startups in the US and Europe, with an international team of senior developers. I run client relationships and delivery, from the first call to launch.",
+        ro: "Studio de dezvoltare software care construiește MVP-uri și produse pentru startup-uri din SUA și Europa, cu o echipă internațională de dezvoltatori seniori. Mă ocup de relația cu clienții și de livrare, de la primul apel până la lansare.",
+      },
+    },
     role: study.done
       ? { en: "Information Security Graduate", ro: "Absolvent de Securitate Informațională" }
       : { en: "Information Security Student", ro: "Student la Securitate Informațională" },
@@ -947,6 +961,7 @@ window.CV = {
     { name: { en: "Romanian", ro: "Română" }, level: { en: "Native", ro: "Nativ" } },
     { name: { en: "English", ro: "Engleză" }, level: { en: "Certified B2 (Cambridge), working level C1", ro: "Certificat B2 (Cambridge), nivel de lucru C1" } },
     { name: { en: "Russian", ro: "Rusă" }, level: "B2" },
+    { name: { en: "Spanish", ro: "Spaniolă" }, level: "A1" },
   ],
 
   /* ---------- Who I can help (contact section). The first one is drawn bigger. ---------- */

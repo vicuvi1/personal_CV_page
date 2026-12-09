@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests">
-  <title>I wrote a Windows EVTX parser from scratch | Victor Bărbuță</title>
+  <title>I wrote a Windows EVTX parser from scratch | Victor Barbuta</title>
   <meta name="description" content="How Windows stores event logs in binary .evtx files, how I decoded Binary XML templates in plain JavaScript, and the one-byte-order bug a hex dump found for me.">
-  <meta name="author" content="Victor Bărbuță">
+  <meta name="author" content="Victor Barbuta">
   <link rel="canonical" href="https://victor-barbuta.vercel.app/articles/evtx-parser">
   <meta property="og:type" content="article">
   <meta property="og:title" content="I wrote a Windows EVTX parser from scratch">
@@ -23,7 +23,7 @@
 </head>
 <body>
   <header class="art-nav">
-    <a class="brand" href="../"><span class="brand-mark">VB</span><span>Victor Bărbuță</span></a>
+    <a class="brand" href="../"><span class="brand-mark">VB</span><span>Victor Barbuta</span></a>
     <nav><a href="../#writing">All writing</a><a href="../#built" class="hide-sm">Projects</a><a href="https://vicuvi1.github.io/wintrace/" target="_blank" rel="noopener" class="hide-sm">WinTrace demo ↗</a><button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button></nav>
   </header>
 
@@ -31,7 +31,7 @@
     <p class="art-kicker">Windows forensics · 8 min read · November 2026</p>
     <h1>I wrote a Windows EVTX parser from scratch</h1>
     <p class="art-lede">Every Windows machine records logons, new services, PowerShell and cleared logs in <code>.evtx</code> files. They look like XML in Event Viewer, but on disk they're a compact binary format. To build <a href="https://vicuvi1.github.io/wintrace/">WinTrace</a> without dependencies, I decoded it myself in plain JavaScript. This is how the format works, and the bug that taught me to trust a hex dump.</p>
-    <div class="art-meta"><img src="../assets/img/victor.jpg" alt="" width="36" height="36"><span><strong>Victor Bărbuță</strong></span><span>Information Security student, UTM</span></div>
+    <div class="art-meta"><img src="../assets/img/victor.jpg" alt="" width="36" height="36"><span><strong>Victor Barbuta</strong></span><span>Information Security student, UTM</span></div>
 
     <h2>Why not just use a library?</h2>
     <p>WinTrace runs entirely in the browser, so the logs never leave the analyst's machine. Good EVTX parsers exist in Python and Rust, but none fit a zero-dependency web page. Writing my own was also the best way to really understand what a SOC analyst is looking at when they open Event Viewer.</p>
@@ -108,6 +108,6 @@ if (hasAttrs) p += 4;                               // …then the attribute lis
       <a href="quishing-detection.html">Catching QR-code phishing without uploading the email →</a>
     </section>
   </main>
-  <footer class="art-foot">© Victor Bărbuță · <a href="../">victor-barbuta.vercel.app</a></footer>
+  <footer class="art-foot">© Victor Barbuta · <a href="../">victor-barbuta.vercel.app</a></footer>
 </body>
 </html>

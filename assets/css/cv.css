@@ -1,31 +1,59 @@
-/* The plain CV (cv.html). One column, real text, system fonts: it also becomes the one-page PDF. */
-:root { color-scheme: light dark; --text: #111a23; --muted: #46525e; --line: #cfd5da; --link: #0b5a68; --bg: #fff; }
-@media (prefers-color-scheme: dark) { :root { --text: #e7edf6; --muted: #a0adb9; --line: #2a353f; --link: #5ce1e6; --bg: #0b1119; } }
+/* The plain CV (cv.html). Real text, system fonts: it also becomes the one-page PDF. */
+:root { color-scheme: light dark; --text: #111a23; --muted: #55606c; --line: #d5dbe0; --accent: #0e7490; --link: #0b5a68; --bg: #fff; }
+@media (prefers-color-scheme: dark) { :root { --text: #e7edf6; --muted: #a0adb9; --line: #2a353f; --accent: #5ce1e6; --link: #5ce1e6; --bg: #0b1119; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
-a { color: var(--link); overflow-wrap: anywhere; }
-h1 { margin: 0; font-size: 32px; line-height: 1.1; }
-h2 { margin: 24px 0 6px; padding-bottom: 3px; font-size: 16px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--line); }
-h3 { margin: 0 0 2px; font-size: 16px; }
-p { margin: 0; }
-ul { margin: 0; padding-left: 18px; }
-li { margin-bottom: 3px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 800px; margin: 0 auto; padding: 32px 16px; }
+a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+
+header { padding-bottom: 10px; border-bottom: 2px solid var(--accent); }
+h1 { margin: 0; font-size: 34px; line-height: 1.05; letter-spacing: -.01em; }
 .goal { margin-top: 4px; font-weight: 600; }
-.contact { margin-top: 4px; color: var(--muted); }
+.goal.co { margin-top: 0; color: var(--accent); }
+.contact { margin-top: 3px; color: var(--muted); font-size: .93em; }
+
+h2 { margin: 20px 0 6px; padding-bottom: 3px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); border-bottom: 1px solid var(--line); }
+h3 { margin: 0; font-size: 1em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 16px; }
+li { margin-bottom: 3px; }
+li::marker { color: var(--accent); }
+.muted { color: var(--muted); }
+
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.meta { flex: none; color: var(--muted); font-size: .9em; white-space: nowrap; }
+.item p { margin-top: 1px; }
+.edu + .edu { margin-top: 2px; }
+.cols { columns: 2; column-gap: 28px; }
+.cols li { break-inside: avoid; }
+.projects li { margin-bottom: 3px; }
+.link-muted { color: var(--accent); font-size: .92em; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .screen-only { margin-top: 24px; color: var(--muted); }
 
+@media (max-width: 640px) {
+  .cols { columns: 1; }
+  .duo { grid-template-columns: 1fr; gap: 0; }
+  .row { flex-wrap: wrap; gap: 0 10px; }
+  .meta { white-space: normal; }
+}
+
 @media print {
-  @page { size: A4; margin: 10mm 13mm; }
-  :root { color-scheme: light; --text: #111a23; --muted: #46525e; --line: #cfd5da; --link: #111a23; --bg: #fff; }
-  body { font-size: 9.3pt; line-height: 1.3; }
+  @page { size: A4; margin: 8mm 11mm; }
+  :root { color-scheme: light; --text: #111a23; --muted: #55606c; --line: #d5dbe0; --accent: #0e7490; --link: #111a23; --bg: #fff; }
+  body { font-size: 9pt; line-height: 1.28; }
   main { max-width: none; padding: 0; }
-  h1 { font-size: 18pt; }
-  h2 { margin: 7pt 0 2pt; padding-bottom: 1pt; font-size: 9.5pt; }
-  h3 { font-size: 9.3pt; }
-  li { margin-bottom: 1pt; }
-  .goal { margin-top: 1pt; }
-  .contact { margin-top: 1pt; }
-  a { text-decoration: none; }
+  header { padding-bottom: 5pt; border-bottom-width: 1.5pt; }
+  h1 { font-size: 21pt; }
+  .goal { margin-top: 2pt; }
+  .contact { margin-top: 1.5pt; font-size: 8.6pt; }
+  h2 { margin: 7pt 0 2.5pt; padding-bottom: 1.5pt; font-size: 8.6pt; }
+  li { margin-bottom: 1.2pt; }
+  .projects li { margin-bottom: 1.2pt; }
+  .link-muted { color: var(--accent); }
+  .meta { font-size: 8.4pt; }
+  .cols { column-gap: 16pt; }
+  .duo { gap: 16pt; }
   .screen-only { display: none; }
 }
