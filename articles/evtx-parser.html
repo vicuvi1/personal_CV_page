@@ -31,7 +31,7 @@
     <p class="art-kicker">Windows forensics · 8 min read · November 2026</p>
     <h1>I wrote a Windows EVTX parser from scratch</h1>
     <p class="art-lede">Every Windows machine records logons, new services, PowerShell and cleared logs in <code>.evtx</code> files. They look like XML in Event Viewer, but on disk they're a compact binary format. To build <a href="https://vicuvi1.github.io/wintrace/">WinTrace</a> without dependencies, I decoded it myself in plain JavaScript. This is how the format works, and the bug that taught me to trust a hex dump.</p>
-    <div class="art-meta"><img src="../assets/img/victor.jpg" alt="" width="36" height="36"><span><strong>Victor Barbuta</strong></span><span>Information Security student, UTM</span></div>
+    <div class="art-meta"><img src="../assets/img/victor-barbuta.jpg" alt="Victor Barbuta" width="36" height="36"><span><strong>Victor Barbuta</strong></span><span>Information Security student, UTM</span></div>
 
     <h2>Why not just use a library?</h2>
     <p>WinTrace runs entirely in the browser, so the logs never leave the analyst's machine. Good EVTX parsers exist in Python and Rust, but none fit a zero-dependency web page. Writing my own was also the best way to really understand what a SOC analyst is looking at when they open Event Viewer.</p>
