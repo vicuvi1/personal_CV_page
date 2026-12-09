@@ -23,9 +23,10 @@ Rules of thumb:
 | Hide something without deleting it | add `hidden: true` to that block |
 | Add a project | copy a block in `projects: [ … ]`, paste it below, edit it |
 | Say when you can work | fill in `person.work` (`start`, `hours`, `mode`, `shifts`) |
+| Edit the Veny Labs section | `venyLabs` (text, link, button label) |
 | Edit the incident report | `incident` (add ATT&CK IDs only after checking the competition rules) |
 | Remove the triage demo | add `hidden: true` to `triage` |
-| Change your photo | replace `assets/img/victor.jpg` (portrait, ~3:4) |
+| Change your photo | replace `assets/img/victor-barbuta.jpg` (portrait, ~3:4) |
 | Show your phone number | `showPhone: true` |
 | Rename a section | edit `window.UI.sections` at the bottom of `content.js` |
 | Make a project main or move it behind "See all projects" | add or remove `featured: true` |
@@ -76,4 +77,4 @@ Then open http://localhost:5173.
 - A social share card (`assets/img/og.png`) so links look good on Telegram, X, LinkedIn, etc.
 - All effects live in `assets/js/fx.js` + `assets/css/fx.css` and switch off for visitors who choose *reduce motion*
 - Strict security headers in `vercel.json` (CSP, HSTS, X-Frame-Options, etc.) and `/.well-known/security.txt`
-- SEO: Open Graph tags and schema.org `Person` data
+- SEO: Open Graph tags, schema.org `Person` data (linked to Veny Labs), `sitemap.xml` and `robots.txt`. Bump `<lastmod>` in `sitemap.xml` when a page changes

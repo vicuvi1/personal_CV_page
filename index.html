@@ -5,22 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Same policy as the header in vercel.json, so the GitHub Pages backup is protected too -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests">
-  <title>Victor Bărbuță | Information Security · SOC / Blue Team</title>
-  <meta name="description" content="Victor Bărbuță: Information Security student at UTM (Moldova), looking for a SOC / Blue Team internship. Top 3% on TryHackMe, SOC Level 1 completed.">
+  <title>Victor Bărbuță (Victor Barbuta) | Founder of Veny Labs · Cybersecurity</title>
+  <meta name="description" content="Victor Bărbuță, founder of Veny Labs and Information Security student at UTM, Moldova. Security tools, CTFs and software development.">
   <meta name="author" content="Victor Bărbuță">
+  <!-- Replace PLACEHOLDER with the code from Google Search Console (Settings → Ownership verification → HTML tag) -->
+  <meta name="google-site-verification" content="PLACEHOLDER">
   <meta name="theme-color" content="#070b12">
   <link rel="canonical" href="https://victor-barbuta.vercel.app/">
+  <!-- No hreflang: English and Romanian share this one URL (the EN/RO switch is JavaScript only) -->
 
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Victor Bărbuță | Information Security · SOC / Blue Team">
-  <meta property="og:description" content="Information Security student looking for a SOC / Blue Team internship. Top 3% on TryHackMe, SOC Level 1 completed.">
+  <meta property="og:site_name" content="Victor Bărbuță">
+  <meta property="og:title" content="Victor Bărbuță (Victor Barbuta) | Founder of Veny Labs · Cybersecurity">
+  <meta property="og:description" content="Victor Bărbuță, founder of Veny Labs and Information Security student at UTM, Moldova. Security tools, CTFs and software development.">
   <meta property="og:image" content="https://victor-barbuta.vercel.app/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Victor Bărbuță — Information Security, SOC / Blue Team">
+  <meta property="og:image:alt" content="Victor Bărbuță · Founder, Veny Labs">
   <meta property="og:url" content="https://victor-barbuta.vercel.app/">
+  <meta property="profile:first_name" content="Victor">
+  <meta property="profile:last_name" content="Bărbuță">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Victor Bărbuță (Victor Barbuta) | Founder of Veny Labs · Cybersecurity">
+  <meta name="twitter:description" content="Victor Bărbuță, founder of Veny Labs and Information Security student at UTM, Moldova. Security tools, CTFs and software development.">
   <meta name="twitter:image" content="https://victor-barbuta.vercel.app/assets/img/og.png">
+  <meta name="twitter:image:alt" content="Victor Bărbuță · Founder, Veny Labs">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,13 +44,45 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://victor-barbuta.vercel.app/#person",
     "name": "Victor Bărbuță",
-    "jobTitle": "Information Security Student",
-    "address": { "@type": "PostalAddress", "addressLocality": "Chișinău", "addressCountry": "MD" },
-    "alumniOf": "Technical University of Moldova",
+    "alternateName": "Victor Barbuta",
+    "givenName": "Victor",
+    "familyName": "Bărbuță",
+    "url": "https://victor-barbuta.vercel.app/",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://victor-barbuta.vercel.app/assets/img/victor-barbuta.jpg",
+      "width": 620,
+      "height": 827,
+      "caption": "Victor Bărbuță"
+    },
+    "jobTitle": "Founder & CEO",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Veny Labs",
+      "url": "https://venylabs.com"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universitatea Tehnică a Moldovei",
+      "alternateName": "Technical University of Moldova"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Chișinău",
+      "addressCountry": "MD"
+    },
     "email": "mailto:victor.barbuta@outlook.com",
-    "image": "https://victor-barbuta.vercel.app/assets/img/victor.jpg",
-    "sameAs": ["https://www.linkedin.com/in/victor-barbuta-a0b69b2b9", "https://github.com/vicuvi1", "https://tryhackme.com/p/vicuvi1", "https://x.com/vicuvi_1", "https://t.me/vicuvi27"]
+    "sameAs": [
+      "https://www.linkedin.com/in/victor-barbuta-a0b69b2b9",
+      "https://github.com/vicuvi1",
+      "https://venylabs.com",
+      "https://tryhackme.com/p/vicuvi1",
+      "https://x.com/vicuvi_1",
+      "https://t.me/vicuvi27"
+    ],
+    "knowsAbout": ["Cybersecurity", "SOC", "Blue Team", "Software Development"]
   }
   </script>
 </head>
@@ -73,8 +114,6 @@
         <ul class="hero-stats" id="hero-stats"></ul>
         <p class="hero-pitch" id="hero-pitch"></p>
         <div class="hero-cta" id="hero-cta"></div>
-        <p class="status" id="status"></p>
-        <dl class="work" id="work"></dl>
         <button class="term-hint" id="term-hint" type="button"></button>
       </div>
       <div class="hero-badge">
@@ -122,6 +161,12 @@
       <details class="fold proof-more"><summary data-ui="cta.moreProof"></summary><ul class="proof" id="proof-more"></ul></details>
     </section>
     <div class="feed" id="feed" aria-hidden="true"></div>
+
+    <section class="section" id="veny-labs">
+      <header class="section-head"><span class="section-no">01</span><h2 data-ui="sections.venyLabs"></h2></header>
+      <p class="section-intro" id="veny-text"></p>
+      <p><a class="btn primary" id="veny-cta" target="_blank" rel="noopener"></a></p>
+    </section>
 
     <section class="section" id="incident">
       <header class="section-head"><span class="section-no">01</span><h2 data-ui="sections.incident"></h2></header>
@@ -181,6 +226,13 @@
         <header class="section-head"><span class="section-no">10</span><h2 data-ui="sections.languages"></h2></header>
         <ul class="langs" id="langs"></ul>
       </div>
+    </section>
+
+    <section class="section" id="availability">
+      <header class="section-head"><span class="section-no">11</span><h2 data-ui="sections.availability"></h2></header>
+      <p class="section-intro" id="study-line"></p>
+      <p class="status" id="status"></p>
+      <dl class="work" id="work"></dl>
     </section>
 
     <section class="section contact" id="contact">
