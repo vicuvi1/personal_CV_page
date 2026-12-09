@@ -43,46 +43,55 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://victor-barbuta.vercel.app/#person",
-    "name": "Victor Bărbuță",
-    "alternateName": "Victor Barbuta",
-    "givenName": "Victor",
-    "familyName": "Bărbuță",
+    "@type": "ProfilePage",
+    "@id": "https://victor-barbuta.vercel.app/#profilepage",
     "url": "https://victor-barbuta.vercel.app/",
-    "image": {
-      "@type": "ImageObject",
-      "url": "https://victor-barbuta.vercel.app/assets/img/victor-barbuta.jpg",
-      "width": 620,
-      "height": 827,
-      "caption": "Victor Bărbuță"
-    },
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Veny Labs",
-      "url": "https://venylabs.com"
-    },
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Universitatea Tehnică a Moldovei",
-      "alternateName": "Technical University of Moldova"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Chișinău",
-      "addressCountry": "MD"
-    },
-    "email": "mailto:victor.barbuta@outlook.com",
-    "sameAs": [
-      "https://www.linkedin.com/in/victor-barbuta-a0b69b2b9",
-      "https://github.com/vicuvi1",
-      "https://venylabs.com",
-      "https://tryhackme.com/p/vicuvi1",
-      "https://x.com/vicuvi_1",
-      "https://t.me/vicuvi27"
-    ],
-    "knowsAbout": ["Cybersecurity", "SOC", "Blue Team", "Software Development"]
+    "name": "Victor Bărbuță (Victor Barbuta) | Founder of Veny Labs · Cybersecurity",
+    "inLanguage": ["en", "ro"],
+    "dateModified": "2026-12-09T00:00:00+02:00",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://victor-barbuta.vercel.app/#person",
+      "name": "Victor Bărbuță",
+      "alternateName": "Victor Barbuta",
+      "givenName": "Victor",
+      "familyName": "Bărbuță",
+      "url": "https://victor-barbuta.vercel.app/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://victor-barbuta.vercel.app/assets/img/victor-barbuta.jpg",
+        "width": 620,
+        "height": 827,
+        "caption": "Victor Bărbuță"
+      },
+      "jobTitle": "Founder & CEO",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Veny Labs",
+        "url": "https://venylabs.com"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universitatea Tehnică a Moldovei",
+        "alternateName": "Technical University of Moldova"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chișinău",
+        "addressCountry": "MD"
+      },
+      "email": "mailto:victor.barbuta@outlook.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/victor-barbuta-a0b69b2b9",
+        "https://github.com/vicuvi1",
+        "https://venylabs.com",
+        "https://tryhackme.com/p/vicuvi1",
+        "https://x.com/vicuvi_1",
+        "https://t.me/vicuvi27"
+      ],
+      "knowsAbout": ["Cybersecurity", "SOC", "Blue Team", "Software Development"]
+  
+    }
   }
   </script>
 </head>
@@ -107,9 +116,10 @@
     <section class="hero" aria-labelledby="hero-name">
       <div class="hero-copy">
         <p class="prompt"><span class="prompt-user">guest@vb</span>:<span class="prompt-path">~</span>$ <span id="whoami-typed"></span><span class="caret" aria-hidden="true"></span></p>
-        <h1 id="hero-name" class="hero-name"></h1>
-        <p class="hero-headline" id="hero-headline"></p>
-        <p class="hero-goal" id="hero-goal"></p>
+        <!-- Text below is for crawlers that don't run JavaScript; app.js replaces it from content.js -->
+        <h1 id="hero-name" class="hero-name">Victor Bărbuță</h1>
+        <p class="hero-headline" id="hero-headline">I build security tools that catch real attacks.</p>
+        <p class="hero-goal" id="hero-goal">Founder of Veny Labs · Information Security</p>
         <p class="hero-role"><span class="rotator" id="rotator"></span></p>
         <ul class="hero-stats" id="hero-stats"></ul>
         <p class="hero-pitch" id="hero-pitch"></p>
@@ -163,9 +173,9 @@
     <div class="feed" id="feed" aria-hidden="true"></div>
 
     <section class="section" id="veny-labs">
-      <header class="section-head"><span class="section-no">01</span><h2 data-ui="sections.venyLabs"></h2></header>
-      <p class="section-intro" id="veny-text"></p>
-      <p><a class="btn primary" id="veny-cta" target="_blank" rel="noopener"></a></p>
+      <header class="section-head"><span class="section-no">01</span><h2 data-ui="sections.venyLabs">Veny Labs</h2></header>
+      <p class="section-intro" id="veny-text">I founded Veny Labs, a software development agency based in Chișinău, Moldova. We build web apps and digital products for clients, and I bring the same security mindset to every project.</p>
+      <p><a class="btn primary" id="veny-cta" href="https://venylabs.com" target="_blank" rel="noopener">Visit Veny Labs ↗</a></p>
     </section>
 
     <section class="section" id="incident">
