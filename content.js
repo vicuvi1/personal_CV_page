@@ -34,7 +34,7 @@ window.CV = {
   person: {
     name: "Victor Bărbuță",
     initials: "VB",
-    photo: "assets/img/victor.jpg",
+    photo: "assets/img/victor-barbuta.jpg",
     location: { en: "Chișinău, Moldova", ro: "Chișinău, Moldova" },
     email: "victor.barbuta@outlook.com",
     // The repo is public: anything written here is visible to everyone, even when hidden on the page.
@@ -42,18 +42,18 @@ window.CV = {
     showPhone: false,
     telegram: "vicuvi27", // without @; adds a "Message me on Telegram" button
     booking: "", // e.g. "https://cal.com/your-name/15min"; adds a "Book a 15-min call" button (hidden while empty)
-    role: study.done
-      ? { en: "Information Security Graduate", ro: "Absolvent de Securitate Informațională" }
-      : { en: "Information Security Student", ro: "Student la Securitate Informațională" },
+    role: { en: "Founder, Veny Labs", ro: "Fondator, Veny Labs" }, // the ROLE field on the ID badge
     focus: "SOC / Blue Team",
     badgeId: "VB-2026-SI266",
     // Green status dot in the header and on the badge. Set available: false to hide it.
     available: true,
     // The fixed line under your name. Never rotates: this is what you want.
+    goal: { en: "Founder of Veny Labs · Information Security", ro: "Fondator Veny Labs · Securitate Informațională" },
+    // Shown in the "Availability" section lower on the page (with `availability` and `work`).
     // The year updates itself every September (see STUDY at the top of this file).
-    goal: study.done
-      ? { en: "Information Security graduate · Looking for a SOC / Blue Team role", ro: "Absolvent de Securitate Informațională · Caut un post SOC / Blue Team" }
-      : { en: `${study.en}-year Information Security student · Looking for a SOC / Blue Team internship`, ro: `Student în anul ${study.ro} la Securitate Informațională · Caut un stagiu SOC / Blue Team` },
+    studyLine: study.done
+      ? { en: "Information Security graduate, UTM", ro: "Absolvent de Securitate Informațională, UTM" }
+      : { en: `${study.en}-year Information Security student at UTM`, ro: `Student în anul ${study.ro} la Securitate Informațională, UTM` },
     // Used in the PDF, /cv and resume.txt: those files don't change by themselves, so no year number here.
     goalPrint: {
       en: `Information Security student, UTM (${STUDY.startYear} – ${STUDY.endYear}) · Looking for a SOC / Blue Team internship`,
@@ -120,6 +120,16 @@ window.CV = {
     { label: "X", url: "https://x.com/vicuvi_1", icon: "x" },
   ],
 
+  /* ---------- Veny Labs: your company (its own short section on the page) ---------- */
+  venyLabs: {
+    url: "https://venylabs.com",
+    text: {
+      en: "I founded Veny Labs, a software development agency based in Chișinău, Moldova. We build web apps and digital products for clients, and I bring the same security mindset to every project.",
+      ro: "Am fondat Veny Labs, o agenție de dezvoltare software din Chișinău, Moldova. Construim aplicații web și produse digitale pentru clienți, iar în fiecare proiect aduc aceeași gândire de securitate.",
+    },
+    cta: { en: "Visit Veny Labs", ro: "Vizitează Veny Labs" },
+  },
+
   /* ---------- Photo strip right under the hero: competitions ---------- */
   moments: {
     title: { en: "In the arena", ro: "În arenă" },
@@ -129,7 +139,7 @@ window.CV = {
     },
     link: { label: { en: "Read the incident report", ro: "Citește raportul" }, url: "#incident" },
     photos: [
-      { src: "assets/img/gigahack-team.jpg", caption: { en: "Team NAVI at DeepTech GigaHack 2026", ro: "Echipa NAVI la DeepTech GigaHack 2026" } },
+      { src: "assets/img/gigahack-team.jpg", caption: { en: "Victor Bărbuță with team NAVI at DeepTech GigaHack 2026", ro: "Victor Bărbuță cu echipa NAVI la DeepTech GigaHack 2026" } },
       { src: "assets/img/gigahack-arena.jpg", caption: { en: "The main stage, DeepTech GigaHack 2026", ro: "Scena principală, DeepTech GigaHack 2026" } },
       { src: "assets/img/gigahack-banner.jpg", caption: { en: "“The largest hackathon in Moldova”", ro: "„Cel mai mare hackathon din Moldova”" } },
     ],
@@ -985,6 +995,8 @@ window.UI = {
   },
   sections: {
     testimonials: { en: "What people say", ro: "Ce spun alții" },
+    venyLabs: "Veny Labs",
+    availability: { en: "Availability", ro: "Disponibilitate" },
     proof: { en: "30-second proof", ro: "Dovezi în 30 de secunde" },
     work: { en: "What I've built", ro: "Ce am construit" },
     workIntro: { en: "Working tools with real screenshots, tests and code. Open any of them right now.", ro: "Unelte funcționale, cu capturi reale, teste și cod. Le poți deschide chiar acum." },
@@ -1065,6 +1077,7 @@ window.UI = {
     allProjects: { en: "See all projects", ro: "Vezi toate proiectele" },
     terminalHint: { en: "Prefer a terminal? Try it", ro: "Preferi un terminal? Încearcă-l" },
     menu: { en: "Menu", ro: "Meniu" },
+    linkedin: "LinkedIn",
   },
   status: {
     live: { en: "Live", ro: "Live" },

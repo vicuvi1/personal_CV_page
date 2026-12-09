@@ -181,10 +181,19 @@
     $("#hero-pitch").textContent = t(P.pitch);
     const flags = shown(CV.projects).filter((p) => p.flagship).sort((a, b) => a.flagship - b.flagship);
     const demo = flags.map(liveLink).find(Boolean);
+    const linkedin = shown(CV.links).find((l) => l.icon === "linkedin");
     $("#hero-cta").innerHTML =
       `<a class="btn primary" href="mailto:${esc(P.email)}">${icon("mail")}${T(UI.cta.contact)}</a>` +
       (demo ? `<a class="btn demo" href="${esc(demo.url)}" target="_blank" rel="noopener">${icon("play")}${T(UI.cta.demo)}</a>` : "") +
-      cvButton(T(UI.cta.cv));
+      cvButton(T(UI.cta.cv)) +
+      (linkedin ? `<a class="btn" href="${esc(linkedin.url)}" target="_blank" rel="noopener">${icon("linkedin")}${T(UI.cta.linkedin)}</a>` : "");
+    const V = CV.venyLabs;
+    $("#veny-labs").hidden = !V || V.hidden;
+    if (V) {
+      $("#veny-text").textContent = t(V.text);
+      $("#veny-cta").href = V.url;
+      $("#veny-cta").innerHTML = `${T(V.cta)} ↗`;
+    }
     $("#flagships").innerHTML = flags.map(flagshipCard).join("");
     const M = CV.moments;
     $("#moments").hidden = !M || M.hidden;
@@ -211,6 +220,7 @@
       <article class="why reveal"><div class="why-ico">${icon(w.icon)}</div><h3>${T(w.title)}</h3><p>${T(w.text)}</p></article>`).join("");
     $("#status").innerHTML = P.available ? `<span class="pulse"></span>${T(P.availability)}` : "";
     $("#term-hint").textContent = `>_ ${t(UI.cta.terminalHint)}`;
+    $("#study-line").textContent = t(P.studyLine);
     const W = P.work || {};
     $("#work").innerHTML = ["start", "hours", "mode", "shifts"].filter((k) => t(W[k]))
       .map((k) => `<div><dt>${T(UI.workLabels[k])}</dt><dd>${T(W[k])}</dd></div>`).join("");
@@ -329,7 +339,8 @@
     $("#footer-updated").textContent = showUpdated ? t(CV.updated) : "";
     const sep = $("#footer-updated")?.nextElementSibling;
     if (sep?.classList.contains("dot-sep")) sep.hidden = !showUpdated;
-    $("#footer-plain").innerHTML = `<a href="cv.html">${T(UI.cta.plainCv)}</a> <span class="dot-sep">·</span> <a href="resume.txt">resume.txt</a>`;
+    $("#footer-plain").innerHTML = `<a href="cv.html">${T(UI.cta.plainCv)}</a> <span class="dot-sep">·</span> <a href="resume.txt">resume.txt</a>` +
+      (linkedin ? ` <span class="dot-sep">·</span> <a href="${esc(linkedin.url)}" target="_blank" rel="noopener">LinkedIn</a>` : "");
 
     if (firstRender) observeReveals();
     else $$(".reveal").forEach((el) => el.classList.add("in"));
@@ -346,9 +357,9 @@
     const L = lang === "ro";
     $("#badge").innerHTML = `
       <div class="badge-top"><span>${L ? "Acces · Blue Team" : "Access · Blue Team"}</span><span class="chip" aria-hidden="true"></span></div>
-      <span class="verified">${L ? "CAUT STAGIU" : "OPEN TO INTERNSHIP"}</span>
+      <span class="verified">VENY LABS</span>
       <div class="badge-body">
-        <div class="badge-photo"><img src="${esc(P.photo)}" alt="${esc(P.name)}" width="380" height="512"></div>
+        <div class="badge-photo"><img src="${esc(P.photo)}" alt="${esc(P.name)}" width="380" height="512" fetchpriority="high"></div>
         <div class="badge-fields">
           <div><div class="field-k">${L ? "Nume" : "Name"}</div><div class="field-v">${esc(P.name)}</div></div>
           <div class="hide-phone"><div class="field-k">${L ? "Rol" : "Role"}</div><div class="field-v">${T(P.role)}</div></div>
